@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>روليكسه — متجر الساعات الفاخر</title>
+
+    <!-- خطوط وأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* نظام ألوان فخمة وهادئة */
+        :root{
+            --bg: #0b0f1a;      /* very dark navy */
+            --panel: #0f1724;    /* dark panel */
+            --gold: #d4af37;     /* gold accent */
+            --ivory: #f5f0ea;    /* soft ivory */
+            --muted: #9aa3b2;    /* muted text */
+            --glass: rgba(255,255,255,0.03);
+        }
+        *{box-sizing: border-box}
+        body{
+            margin:0;
+            font-family: 'Cairo', Arial, sans-serif;
+            background: linear-gradient(180deg,var(--bg), #071021 120%);
+            color: var(--ivory);
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        /* Header / Navbar */
+        .nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:20px;
+            padding:18px 28px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            position:sticky; top:0; z-index:50;
+        }
+        .brand{
+            display:flex; align-items:center; gap:12px;
+        }
+        .brand .logo{
+            width:56px; height:56px; border-radius:12px;
+            background: linear-gradient(135deg,var(--gold), #b8872b);
+            display:flex; align-items:center; justify-content:center; color:var(--panel);
+            font-weight:800; font-size:20px; box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+        }
+        .brand h1{font-size:18px; margin:0; letter-spacing:1px}
+        .brand p{margin:0; font-size:12px; color:var(--muted)}
+
+        .nav-links{display:flex; gap:14px; align-items:center}
+        .nav-links a{color:var(--ivory); text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600}
+        .nav-links a:hover{background:var(--glass)}
+
+        .search{
+            display:flex; align-items:center; gap:8px; background:var(--panel); padding:8px; border-radius:10px;
+        }
+        .search input{background:transparent; border:none; outline:none; color:var(--ivory); width:220px}
+        .icon-btn{background:transparent; border:none; color:var(--ivory); font-size:18px; cursor:pointer}
+
+        /* Hero */
+        .hero{display:flex; gap:30px; align-items:center; max-width:1200px; margin:36px auto; padding:30px}
+        .hero-card{flex:1; background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:28px; border-radius:14px; box-shadow:0 10px 40px rgba(2,6,23,0.7)}
+        .hero h2{margin:0; font-size:34px; line-height:1.05}
+        .hero p{color:var(--muted); margin-top:12px}
+        .cta{margin-top:18px}
+        .btn-gold{background: linear-gradient(90deg,var(--gold), #b8872b); color: #071021; padding:12px 20px; border-radius:10px; border:none; font-weight:700; cursor:pointer}
+        .btn-ghost{background:transparent; color:var(--ivory); border:1px solid rgba(255,255,255,0.06); padding:10px 16px; border-radius:10px}
+
+        .hero-image{flex:1; display:flex; justify-content:center}
+        .watch-mock{width:320px; height:320px; border-radius:18px; background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex; align-items:center; justify-content:center; box-shadow: 0 30px 60px rgba(0,0,0,0.6)}
+        .watch-mock img{max-width:85%; height:auto; transform:rotate(-8deg)}
+
+        /* Products grid */
+        .products{max-width:1200px; margin:10px auto 80px; padding:20px; display:grid; gap:18px; grid-template-columns: repeat(auto-fill,minmax(220px,1fr))}
+        .card{background: linear-gradient(180deg, rgba(255,255,255,0.015), transparent); padding:16px; border-radius:14px; border:1px solid rgba(255,255,255,0.03); transition: transform .28s ease, box-shadow .28s ease}
+        .card:hover{transform: translateY(-8px); box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+        .card img{width:100%; border-radius:10px; display:block}
+        .card h3{margin:10px 0 6px; font-size:16px}
+        .price{color:var(--gold); font-weight:800}
+        .muted{color:var(--muted); font-size:13px}
+        .card .actions{display:flex; gap:8px; margin-top:12px}
+        .small{padding:8px 10px; border-radius:8px; border:none; cursor:pointer}
+        .add{background:var(--gold); color: #071021; font-weight:700}
+        .view{background:transparent; border:1px solid rgba(255,255,255,0.06)}
+
+        /* Cart badge */
+        .cart{position:relative}
+        .badge{position:absolute; top:-6px; left:-6px; background:var(--gold); color:#071021; font-weight:800; padding:4px 8px; border-radius:12px; font-size:12px}
+
+        /* Footer */
+        footer{max-width:1200px; margin:40px auto; padding:24px; border-radius:12px; display:flex; justify-content:space-between; gap:20px; align-items:center}
+        footer .legal{color:var(--muted)}
+
+        /* Responsive */
+        @media (max-width:860px){
+            .hero{flex-direction:column}
+            .search input{width:120px}
+            .brand h1{font-size:16px}
+            .hero h2{font-size:28px}
+        }
+
+        /* Simple modal */
+        .modal{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(2,6,23,0.6); z-index:80; opacity:0; pointer-events:none; transition:opacity .2s}
+        .modal.open{opacity:1; pointer-events:auto}
+        .modal .box{background:linear-gradient(180deg,#071021,#0b1220); padding:20px; border-radius:12px; width:520px; max-width:95%; box-shadow:0 30px 80px rgba(0,0,0,0.7)}
+        .modal .box img{max-width:200px; display:block; margin:0 auto 12px}
+        .modal h3{margin:6px 0}
+
+        /* subtle entrance animation */
+        .fade-up{opacity:0; transform: translateY(12px); transition: all .6s cubic-bezier(.2,.9,.3,1)}
+        .fade-up.show{opacity:1; transform:none}
+
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <header class="nav">
+        <div class="brand">
+            <div class="logo">ر</div>
+            <div>
+                <h1>روليكسه</h1>
+                <p>متجر الساعات الفاخرة</p>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#collections">المجموعات</a>
+            <a href="#products">الموديلات</a>
+            <a href="#about">عن المتجر</a>
+            <button class="icon-btn" onclick="toggleCart()" aria-label="عرض السلة">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="badge" id="cart-count" style="display:none">0</span>
+            </button>
+        </div>
+
+        <div class="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="search" placeholder="ابحث عن موديل أو مادة" aria-label="بحث">
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-card fade-up show">
+            <h2>ساعات فاخرة بتصاميم عصرية —
+                <span style="color:var(--gold)">روليكسه</span>
+            </h2>
+            <p>مجموعة محدودة من الساعات المصممة بعناية — جلود أصلية، حركات أوتوماتيكية، ولمسات ذهبية.</p>
+            <div class="cta">
+                <button class="btn-gold" onclick="scrollToProducts()">تسوق الآن</button>
+                <button class="btn-ghost" style="margin-left:10px" onclick="openAbout()">المزيد عن المتجر</button>
+            </div>
+        </div>
+
+        <div class="hero-image fade-up show">
+            <div class="watch-mock">
+                <img src="https://images.unsplash.com/photo-1519741491640-7a5f0a3a3c2a?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="ساعة فاخرة">
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <main>
+        <div style="max-width:1200px;margin:0 auto;padding:0 18px">
+            <h2 id="products" style="margin:6px 0 18px 0;font-size:20px">الموديلات المميزة</h2>
+        </div>
+
+        <section class="products" id="products-list">
+            <!-- cards generated by JS -->
+        </section>
+
+    </main>
+
+    <!-- MODAL QUICK VIEW -->
+    <div class="modal" id="quickModal">
+        <div class="box">
+            <button class="icon-btn" style="float:left" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            <img id="modal-img" src="" alt="">
+            <h3 id="modal-title"></h3>
+            <p id="modal-desc" class="muted"></p>
+            <p style="font-size:18px; margin-top:8px" id="modal-price"></p>
+            <div style="display:flex; gap:8px; margin-top:12px">
+                <button class="small add" onclick="addFromModal()">أضف للسلة</button>
+                <button class="small view" onclick="closeModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART DRAWER (بسيط) -->
+    <div id="cartDrawer" style="position:fixed; right:16px; bottom:16px; width:320px; max-width:90%; background:var(--panel); padding:16px; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.6); display:none; z-index:90">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+            <strong>سلتك</strong>
+            <button class="icon-btn" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cartItems" style="max-height:260px; overflow:auto"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px">
+            <div>
+                <div class="muted">الإجمالي</div>
+                <div id="cartTotal" style="font-weight:800; color:var(--gold)">0 ر.س</div>
+            </div>
+            <button class="btn-gold" onclick="checkout()">الدفع</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>
+            <h3 style="margin:0">روليكسه</h3>
+            <p class="muted" style="margin:6px 0 0">ساعات فاخرة — جودة ومصداقية</p>
+        </div>
+        <div class="legal">
+            <div style="margin-bottom:10px">تابعنا:</div>
+            <div style="display:flex; gap:10px">
+                <a href="#" class="icon-btn"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="icon-btn"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" class="icon-btn"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+            <div style="margin-top:12px; color:var(--muted)">حقوق النشر &copy; 2025</div>
+        </div>
+    </footer>
+
+    <script>
+        // ======== بيانات نماذج المنتجات (نماذج توضيحية)
+        const products = [
+            {id:1, title: 'رويال كلاسيك - ذهب', price: 1250, img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'حركة أوتوماتيكية، إطار ذهبي، حزام جلد بني.'},
+            {id:2, title: 'نوار سكيب - أسود', price: 980, img: 'https://images.unsplash.com/photo-1520942738817-1a5f36b44a2b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'لمسة سوداء ناعمة مع ميناء بسيط أنيق.'},
+            {id:3, title: 'أبيرو - ستانلس ستيل', price: 860, img: 'https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'حركة كوارتز دقيقة وتصميم معاصر.'},
+            {id:4, title: 'لامينا - ذهبي وفضي', price: 1430, img: 'https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'إطار مزدوج اللون ولمسات فاخرة.'},
+            {id:5, title: 'مارك 42 - سبائك خفيفة', price: 720, img: 'https://images.unsplash.com/photo-1585386959984-a4155229d0e7?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'مناسبة للاستعمال اليومي بطابع أنيق.'},
+            {id:6, title: 'إديشن ماستر - محدودة', price: 2250, img: 'https://images.unsplash.com/photo-1526178615609-9e7d3d79b06b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'إصدار محدود مع علبة خشبية فاخرة.'}
+        ];
+
+        // توليد البطاقات
+        const list = document.getElementById('products-list');
+        function renderProducts(filter=''){
+            list.innerHTML = '';
+            const q = filter.trim().toLowerCase();
+            products.filter(p => !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))
+                .forEach(p => {
+                    const el = document.createElement('article');
+                    el.className = 'card fade-up show';
+                    el.innerHTML = `
+                        <img src="${p.img}" alt="${p.title}">
+                        <h3>${p.title}</h3>
+                        <div class="muted">${p.desc}</div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px">
+                            <div class="price">${p.price} ر.س</div>
+                            <div class="actions">
+                                <button class="small view" onclick="openModal(${p.id})">عرض</button>
+                                <button class="small add" onclick="addToCart(${p.id})">أضف للسلة</button>
+                            </div>
+                        </div>
+                    `;
+                    list.appendChild(el);
+                });
+        }
+
+        // بحث
+        document.getElementById('search').addEventListener('input',(e)=>{
+            renderProducts(e.target.value);
+        });
+
+        // Modal
+        let currentModalId = null;
+        function openModal(id){
+            const p = products.find(x=>x.id===id);
+            if(!p) return;
+            currentModalId = id;
+            document.getElementById('modal-img').src = p.img;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-desc').textContent = p.desc;
+            document.getElementById('modal-price').textContent = p.price + ' ر.س';
+            document.getElementById('quickModal').classList.add('open');
+        }
+        function closeModal(){ document.getElementById('quickModal').classList.remove('open'); }
+        function addFromModal(){ if(currentModalId) addToCart(currentModalId); closeModal(); }
+
+        // سلة مشتريات بسيطة (محليًّا)
+        const cartKey = 'rolix_cart_v1';
+        function getCart(){ try{ return JSON.parse(localStorage.getItem(cartKey)) || []; }catch(e){return []} }
+        function saveCart(c){ localStorage.setItem(cartKey, JSON.stringify(c)); updateCartUI(); }
+        function addToCart(id){
+            const c = getCart();
+            const item = c.find(i=>i.id===id);
+            if(item) item.qty++;
+            else c.push({id, qty:1});
+            saveCart(c);
+            animateBadge();
+        }
+        function removeFromCart(id){ let c=getCart(); c=c.filter(i=>i.id!==id); saveCart(c); }
+        function updateCartUI(){
+            const c = getCart();
+            const count = c.reduce((s,i)=>s+i.qty,0);
+            const badge = document.getElementById('cart-count');
+            if(count>0){ badge.style.display='inline-block'; badge.textContent = count; } else badge.style.display='none';
+
+            const container = document.getElementById('cartItems');
+            container.innerHTML = '';
+            let total=0;
+            c.forEach(it=>{
+                const p = products.find(x=>x.id===it.id);
+                if(!p) return;
+                total += p.price * it.qty;
+                const row = document.createElement('div');
+                row.style.display='flex'; row.style.justifyContent='space-between'; row.style.alignItems='center'; row.style.marginBottom='10px';
+                row.innerHTML = `<div><div style=\"font-weight:700\">${p.title}</div><div class=\"muted\">${p.price} ر.س × ${it.qty}</div></div><div style=\"display:flex;gap:8px;align-items:center\"> <button class=\"small view\" onclick=\"openModal(${p.id})\">عرض</button><button class=\"small\" onclick=\"removeFromCart(${p.id})\">حذف</button></div>`;
+                container.appendChild(row);
+            });
+            document.getElementById('cartTotal').textContent = total + ' ر.س';
+        }
+
+        function toggleCart(){
+            const d = document.getElementById('cartDrawer');
+            if(d.style.display==='none' || !d.style.display) d.style.display='block'; else d.style.display='none';
+        }
+
+        function checkout(){
+            const c = getCart();
+            if(c.length===0){ alert('سلتك فارغة'); return; }
+            // محاكاة الدفع
+            alert('شكراً! سيتم تحويلك إلى صفحة الدفع (محاكاة)');
+            localStorage.removeItem(cartKey);
+            updateCartUI();
+            toggleCart();
+        }
+
+        function animateBadge(){
+            const b = document.getElementById('cart-count');
+            b.classList.remove('pulse');
+            void b.offsetWidth;
+            b.classList.add('pulse');
+        }
+
+        // scroll to products
+        function scrollToProducts(){ document.getElementById('products-list').scrollIntoView({behavior:'smooth'}); }
+        function openAbout(){ alert('روليكسه — متجر افتراضي لتجربة التصميم.'); }
+
+        // init
+        renderProducts(); updateCartUI();
+
+    </script>
+</body>
+</html>
